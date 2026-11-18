@@ -43,6 +43,50 @@ export const ui = {
     switchToDark: { en: "Switch to dark theme", id: "Beralih ke tema gelap" },
     switchToLight: { en: "Switch to light theme", id: "Beralih ke tema terang" },
     switchLanguage: { en: "Baca dalam Bahasa Indonesia", id: "Read in English" },
+    toolsList: { en: "Tools and technologies", id: "Alat dan teknologi" },
+  },
+  hero: {
+    viewProjects: { en: "View projects", id: "Lihat proyek" },
+    downloadCv: { en: "Download CV", id: "Unduh CV" },
+    scrollHint: { en: "Scroll to explore", id: "Gulir ke bawah" },
+    portraitAlt: { en: "Portrait of Nicholas Isaiah", id: "Foto Nicholas Isaiah" },
+  },
+  about: {
+    locationLabel: { en: "Location", id: "Lokasi" },
+    educationLabel: { en: "Education", id: "Pendidikan" },
+    gpaLabel: { en: "GPA", id: "IPK" },
+    languagesLabel: { en: "Languages", id: "Bahasa" },
+    pillarsLabel: { en: "Focus areas", id: "Bidang fokus" },
+  },
+  projects: {
+    roleGroup: { en: "Group", id: "Kelompok" },
+    roleIndividual: { en: "Individual", id: "Individu" },
+    viewDetail: { en: "View project", id: "Lihat proyek" },
+    coverPending: { en: "Screenshot pending", id: "Tangkapan layar menyusul" },
+  },
+  experience: {
+    workTitle: { en: "Work", id: "Pekerjaan" },
+    orgTitle: { en: "Organizations", id: "Organisasi" },
+  },
+  certificates: {
+    verify: { en: "Verify", id: "Verifikasi" },
+  },
+  resume: {
+    intro: {
+      en: "Choose the version tailored to the role.",
+      id: "Pilih versi CV sesuai posisi yang dilamar.",
+    },
+    pending: { en: "PDF pending", id: "PDF menyusul" },
+  },
+  contact: {
+    headline: {
+      en: "Open for IT, Web/Mobile, and Data/ML internships.",
+      id: "Terbuka untuk magang di bidang TI, Web/Mobile, dan Data/ML.",
+    },
+    sendEmail: { en: "Send email", id: "Kirim email" },
+    copyEmail: { en: "Copy email", id: "Salin email" },
+    copied: { en: "Email copied", id: "Email disalin" },
+    github: { en: "GitHub", id: "GitHub" },
   },
   footer: {
     backToTop: { en: "Back to top", id: "Kembali ke atas" },
@@ -59,11 +103,5 @@ export const ui = {
       id: "Tautannya mungkin rusak atau halamannya sudah dipindahkan.",
     },
     cta: { en: "Back to home", id: "Kembali ke beranda" },
-  },
-  placeholder: {
-    comingSoon: {
-      en: "This section is being built.",
-      id: "Bagian ini sedang dibuat.",
-    },
   },
 } satisfies Record<string, Record<string, Localized>>;
