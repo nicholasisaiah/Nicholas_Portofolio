@@ -51,8 +51,8 @@ export const projects: Project[] = [
     ],
     results: [
       {
-        en: "70+ products with variants and Buy-on-Shopee links.",
-        id: "70+ produk dengan varian dan tautan Beli di Shopee.",
+        en: "100+ products with variants and Buy-on-Shopee links.",
+        id: "100+ produk dengan varian dan tautan Beli di Shopee.",
       },
       { en: "23 journal articles published.", id: "23 artikel jurnal diterbitkan." },
     ],
@@ -60,6 +60,10 @@ export const projects: Project[] = [
       {
         en: "A website is design and wording as much as code.",
         id: "Website adalah soal desain dan kata-kata, sama pentingnya dengan kode.",
+      },
+      {
+        en: "Writing content in two languages shows how much text and layout depend on the audience.",
+        id: "Menulis konten dalam dua bahasa menunjukkan betapa teks dan tata letak bergantung pada audiens.",
       },
       {
         en: "Using AI speeds up work, but direction, review, and testing stay with the builder.",
@@ -75,7 +79,7 @@ export const projects: Project[] = [
       },
     ],
     cover: {
-      src: null, // TODO(nicholas): add public/images/projects/vienna-stationery/cover.webp
+      src: "/images/projects/ss web vienna 1.png",
       alt: {
         en: "Vienna Stationery website home page",
         id: "Halaman utama website Vienna Stationery",
@@ -83,29 +87,39 @@ export const projects: Project[] = [
     },
     gallery: [
       {
-        src: null, // TODO(nicholas): add public/images/projects/vienna-stationery/home.webp
-        alt: { en: "Vienna Stationery home page", id: "Halaman utama Vienna Stationery" },
-        caption: { en: "Home page", id: "Halaman utama" },
+        src: "/images/projects/ss web vienna 1.png",
+        alt: { en: "Vienna Stationery home page (desktop)", id: "Halaman utama Vienna Stationery (desktop)" },
+        caption: { en: "Home (desktop)", id: "Beranda (desktop)" },
       },
       {
-        src: null, // TODO(nicholas): add public/images/projects/vienna-stationery/shop.webp
-        alt: { en: "Vienna Stationery shop page", id: "Halaman toko Vienna Stationery" },
-        caption: { en: "Shop catalog with variants", id: "Katalog toko dengan varian" },
+        src: "/images/projects/ss web vienna 4.png",
+        alt: { en: "Vienna Stationery shop page with product cards and variants", id: "Halaman toko Vienna Stationery dengan kartu produk dan varian" },
+        caption: { en: "Shop: product cards, variants, and Buy on Shopee button", id: "Toko: kartu produk, varian, dan tombol Beli di Shopee" },
       },
       {
-        src: null, // TODO(nicholas): add public/images/projects/vienna-stationery/journal.webp
-        alt: { en: "Vienna Stationery journal archive", id: "Arsip jurnal Vienna Stationery" },
-        caption: { en: "Journal archive and tag filters", id: "Arsip jurnal dan filter tag" },
+        src: "/images/projects/ss web vienna 6.png",
+        alt: { en: "Vienna Stationery journal archive and categories", id: "Arsip jurnal dan kategori Vienna Stationery" },
+        caption: { en: "Journal: featured article and categories", id: "Jurnal: artikel unggulan dan kategori" },
       },
       {
-        src: null, // TODO(nicholas): add public/images/projects/vienna-stationery/article.webp
-        alt: { en: "Vienna Stationery journal article with video", id: "Artikel jurnal dengan video" },
-        caption: { en: "Article with video", id: "Artikel dengan video" },
+        src: "/images/projects/ss web vienna 7.png",
+        alt: { en: "Vienna Stationery journal article with video and pull quote", id: "Artikel jurnal Vienna Stationery dengan video dan kutipan" },
+        caption: { en: "Article page: video and pull quote", id: "Halaman artikel: video dan kutipan" },
       },
       {
-        src: null, // TODO(nicholas): add public/images/projects/vienna-stationery/mobile.webp
-        alt: { en: "Vienna Stationery mobile views", id: "Tampilan mobile Vienna Stationery" },
-        caption: { en: "Mobile views", id: "Tampilan mobile" },
+        src: "/images/projects/ss app vienna 2.jpeg",
+        alt: { en: "Vienna Stationery home page on mobile", id: "Halaman utama Vienna Stationery di mobile" },
+        caption: { en: "Home (mobile)", id: "Beranda (mobile)" },
+      },
+      {
+        src: "/images/projects/ss app vienna 1.jpeg",
+        alt: { en: "Vienna Stationery mobile menu with ID and EN switch", id: "Menu mobile Vienna Stationery dengan pengalih ID dan EN" },
+        caption: { en: "Mobile menu with ID / EN switch", id: "Menu mobile dengan pengalih ID / EN" },
+      },
+      {
+        src: "/images/projects/ss app vienna 3.jpeg",
+        alt: { en: "Vienna Stationery mobile article with likes and comments", id: "Artikel mobile Vienna Stationery dengan suka dan komentar" },
+        caption: { en: "Article with likes and comments (mobile)", id: "Artikel dengan suka dan komentar (mobile)" },
       },
     ],
     featured: true,

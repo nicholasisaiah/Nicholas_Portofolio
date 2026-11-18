@@ -81,6 +81,7 @@ export const ui = {
   experience: {
     workTitle: { en: "Work", id: "Pekerjaan" },
     orgTitle: { en: "Organizations", id: "Organisasi" },
+    documentationTitle: { en: "Field & studio documentation", id: "Dokumentasi lapangan & studio" },
   },
   certificates: {
     verify: { en: "Verify", id: "Verifikasi" },
