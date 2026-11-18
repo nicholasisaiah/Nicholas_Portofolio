@@ -77,6 +77,9 @@ export const ui = {
     closeLightbox: { en: "Close lightbox", id: "Tutup pratinjau" },
     previousImage: { en: "Previous image", id: "Gambar sebelumnya" },
     nextImage: { en: "Next image", id: "Gambar berikutnya" },
+    zoomIn: { en: "Zoom in", id: "Perbesar" },
+    zoomOut: { en: "Zoom out", id: "Perkecil" },
+    resetZoom: { en: "Reset zoom", id: "Atur ulang zoom" },
   },
   experience: {
     workTitle: { en: "Work", id: "Pekerjaan" },

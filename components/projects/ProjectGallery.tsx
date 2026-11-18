@@ -2,7 +2,15 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { ChevronLeft, ChevronRight, Maximize2, X } from "lucide-react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  Maximize2,
+  RotateCcw,
+  X,
+  ZoomIn,
+  ZoomOut,
+} from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { dur, ease } from "@/lib/motion";
 
@@ -18,11 +26,20 @@ type Labels = {
   close: string;
   previous: string;
   next: string;
+  zoomIn: string;
+  zoomOut: string;
+  resetZoom: string;
 };
+
+const MIN_ZOOM = 1;
+const MAX_ZOOM = 4;
+
+const clamp = (val: number, min: number, max: number) => Math.min(max, Math.max(min, val));
 
 /**
  * Lazy-loaded screenshot gallery with a keyboard-accessible lightbox
- * (focus trap, Escape to close, ArrowLeft/ArrowRight navigation, focus restore).
+ * (focus trap, Escape to close, ArrowLeft/ArrowRight navigation,
+ * and WhatsApp-style zoom + drag/pinch pan).
  */
 export function ProjectGallery({
   items,
@@ -33,9 +50,17 @@ export function ProjectGallery({
 }) {
   const reduced = useReducedMotion();
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const [zoom, setZoom] = useState(1);
+  const [pan, setPan] = useState({ x: 0, y: 0 });
+  const [dragging, setDragging] = useState(false);
+
   const dialogRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
+  const pointersRef = useRef(new Map<number, { x: number; y: number }>());
+  const pinchStartRef = useRef<{ dist: number; zoom: number } | null>(null);
+  const dragStartRef = useRef<{ x: number; y: number; panX: number; panY: number } | null>(null);
 
   const imageItems = items
     .map((item, idx) => ({ ...item, idx }))
@@ -48,20 +73,112 @@ export function ProjectGallery({
     ? imageItems.findIndex((item) => item.idx === activeImage.idx)
     : -1;
 
+  function resetView() {
+    setZoom(1);
+    setPan({ x: 0, y: 0 });
+    setDragging(false);
+    pointersRef.current.clear();
+    pinchStartRef.current = null;
+    dragStartRef.current = null;
+  }
+
+  function clampPan(nextX: number, nextY: number, nextZoom: number) {
+    if (nextZoom <= 1 || !stageRef.current) return { x: 0, y: 0 };
+    const rect = stageRef.current.getBoundingClientRect();
+    const maxX = ((nextZoom - 1) * rect.width) / 2;
+    const maxY = ((nextZoom - 1) * rect.height) / 2;
+    return {
+      x: clamp(nextX, -maxX, maxX),
+      y: clamp(nextY, -maxY, maxY),
+    };
+  }
+
+  function applyZoom(targetZoom: number) {
+    const nextZoom = clamp(Number(targetZoom.toFixed(2)), MIN_ZOOM, MAX_ZOOM);
+    setZoom(nextZoom);
+    setPan((prev) => clampPan(prev.x, prev.y, nextZoom));
+  }
+
   function open(idx: number, button: HTMLButtonElement) {
     triggerRef.current = button;
+    resetView();
     setActiveIndex(idx);
   }
 
   function close() {
+    resetView();
     setActiveIndex(null);
     requestAnimationFrame(() => triggerRef.current?.focus());
   }
 
   function step(delta: number) {
     if (imageItems.length < 2 || activePos === -1) return;
+    resetView();
     const nextPos = (activePos + delta + imageItems.length) % imageItems.length;
     setActiveIndex(imageItems[nextPos]!.idx);
+  }
+
+  function handlePointerDown(e: React.PointerEvent<HTMLDivElement>) {
+    e.currentTarget.setPointerCapture(e.pointerId);
+    pointersRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+    if (pointersRef.current.size === 2) {
+      const [a, b] = Array.from(pointersRef.current.values());
+      const dist = Math.hypot(a!.x - b!.x, a!.y - b!.y);
+      pinchStartRef.current = { dist, zoom };
+      dragStartRef.current = null;
+      setDragging(false);
+      return;
+    }
+
+    if (pointersRef.current.size === 1 && zoom > 1) {
+      dragStartRef.current = { x: e.clientX, y: e.clientY, panX: pan.x, panY: pan.y };
+      setDragging(true);
+    }
+  }
+
+  function handlePointerMove(e: React.PointerEvent<HTMLDivElement>) {
+    if (!pointersRef.current.has(e.pointerId)) return;
+    pointersRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+    if (pointersRef.current.size === 2 && pinchStartRef.current) {
+      const [a, b] = Array.from(pointersRef.current.values());
+      const dist = Math.hypot(a!.x - b!.x, a!.y - b!.y);
+      const ratio = dist / Math.max(1, pinchStartRef.current.dist);
+      applyZoom(pinchStartRef.current.zoom * ratio);
+      return;
+    }
+
+    if (pointersRef.current.size === 1 && dragStartRef.current && zoom > 1) {
+      const dx = e.clientX - dragStartRef.current.x;
+      const dy = e.clientY - dragStartRef.current.y;
+      setPan(clampPan(dragStartRef.current.panX + dx, dragStartRef.current.panY + dy, zoom));
+    }
+  }
+
+  function handlePointerUp(e: React.PointerEvent<HTMLDivElement>) {
+    pointersRef.current.delete(e.pointerId);
+    if (pointersRef.current.size < 2) {
+      pinchStartRef.current = null;
+    }
+    if (pointersRef.current.size === 0) {
+      dragStartRef.current = null;
+      setDragging(false);
+    }
+  }
+
+  function handleWheel(e: React.WheelEvent<HTMLDivElement>) {
+    e.preventDefault();
+    const stepSize = e.deltaY < 0 ? 0.35 : -0.35;
+    applyZoom(zoom + stepSize);
+  }
+
+  function handleDoubleClick() {
+    if (zoom > 1) {
+      resetView();
+    } else {
+      applyZoom(2);
+    }
   }
 
   useEffect(() => {
@@ -83,6 +200,21 @@ export function ProjectGallery({
       if (e.key === "ArrowRight") {
         e.preventDefault();
         step(1);
+        return;
+      }
+      if (e.key === "+" || e.key === "=") {
+        e.preventDefault();
+        applyZoom(zoom + 0.5);
+        return;
+      }
+      if (e.key === "-") {
+        e.preventDefault();
+        applyZoom(zoom - 0.5);
+        return;
+      }
+      if (e.key === "0") {
+        e.preventDefault();
+        resetView();
         return;
       }
       if (e.key === "Tab" && dialogRef.current) {
@@ -107,7 +239,9 @@ export function ProjectGallery({
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [activeIndex, activePos]);
+  }, [activeIndex, activePos, zoom]);
+
+  const stageCursor = zoom > 1 ? (dragging ? "cursor-grabbing" : "cursor-grab") : "cursor-zoom-in";
 
   return (
     <>
@@ -163,7 +297,7 @@ export function ProjectGallery({
             onClick={(e) => {
               if (e.target === e.currentTarget) close();
             }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-bg/90 p-4 backdrop-blur-xs md:p-8"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-bg/90 p-3 backdrop-blur-xs md:p-8"
           >
             <motion.div
               initial={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.98 }}
@@ -172,9 +306,43 @@ export function ProjectGallery({
               transition={reduced ? { duration: 0.15 } : { duration: dur.fast, ease }}
               className="relative flex max-h-[90dvh] w-full max-w-5xl flex-col overflow-hidden rounded-card border border-line bg-surface"
             >
-              <div className="flex items-center justify-between gap-4 border-b border-line px-4 py-2.5 sm:px-6">
-                <p className="text-[15px] font-medium text-ink">{activeImage.caption}</p>
-                <div className="flex items-center gap-1">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-4 py-2 sm:px-6">
+                <p className="min-w-0 flex-1 truncate text-[15px] font-medium text-ink">
+                  {activeImage.caption}
+                </p>
+
+                <div className="flex items-center gap-0.5 sm:gap-1">
+                  <button
+                    type="button"
+                    onClick={() => applyZoom(zoom - 0.5)}
+                    disabled={zoom <= MIN_ZOOM}
+                    aria-label={labels.zoomOut}
+                    className="inline-flex size-11 items-center justify-center rounded-pill text-ink hover:bg-line/60 disabled:opacity-40"
+                  >
+                    <ZoomOut aria-hidden className="size-4" strokeWidth={1.75} />
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={resetView}
+                    disabled={zoom === 1 && pan.x === 0 && pan.y === 0}
+                    aria-label={labels.resetZoom}
+                    className="label inline-flex h-11 min-w-11 items-center justify-center gap-1 rounded-pill px-2.5 text-ink hover:bg-line/60 disabled:opacity-50"
+                  >
+                    <span>{Math.round(zoom * 100)}%</span>
+                    {zoom > 1 && <RotateCcw aria-hidden className="size-3.5" strokeWidth={1.75} />}
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => applyZoom(zoom + 0.5)}
+                    disabled={zoom >= MAX_ZOOM}
+                    aria-label={labels.zoomIn}
+                    className="inline-flex size-11 items-center justify-center rounded-pill text-ink hover:bg-line/60 disabled:opacity-40"
+                  >
+                    <ZoomIn aria-hidden className="size-4" strokeWidth={1.75} />
+                  </button>
+
                   {imageItems.length > 1 && (
                     <>
                       <button
@@ -195,6 +363,7 @@ export function ProjectGallery({
                       </button>
                     </>
                   )}
+
                   <button
                     ref={closeBtnRef}
                     type="button"
@@ -207,14 +376,33 @@ export function ProjectGallery({
                 </div>
               </div>
 
-              <div className="relative h-[calc(90dvh-68px)] w-full bg-bg">
-                <Image
-                  src={activeImage.src}
-                  alt={activeImage.alt}
-                  fill
-                  sizes="90vw"
-                  className="object-contain p-3 sm:p-6"
-                />
+              <div
+                ref={stageRef}
+                onPointerDown={handlePointerDown}
+                onPointerMove={handlePointerMove}
+                onPointerUp={handlePointerUp}
+                onPointerCancel={handlePointerUp}
+                onWheel={handleWheel}
+                onDoubleClick={handleDoubleClick}
+                className={`relative h-[calc(90dvh-68px)] w-full touch-none select-none overflow-hidden bg-bg ${stageCursor}`}
+              >
+                <div
+                  style={{
+                    transform: `translate3d(${pan.x}px, ${pan.y}px, 0) scale(${zoom})`,
+                  }}
+                  className={`relative h-full w-full ${
+                    dragging ? "" : "transition-transform duration-150 ease-out"
+                  }`}
+                >
+                  <Image
+                    src={activeImage.src}
+                    alt={activeImage.alt}
+                    fill
+                    sizes="90vw"
+                    draggable={false}
+                    className="pointer-events-none object-contain p-3 sm:p-6"
+                  />
+                </div>
               </div>
             </motion.div>
           </motion.div>

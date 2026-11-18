@@ -201,6 +201,9 @@ export default async function ProjectDetailPage({
               close: t(ui.projects.closeLightbox, lang),
               previous: t(ui.projects.previousImage, lang),
               next: t(ui.projects.nextImage, lang),
+              zoomIn: t(ui.projects.zoomIn, lang),
+              zoomOut: t(ui.projects.zoomOut, lang),
+              resetZoom: t(ui.projects.resetZoom, lang),
             }}
           />
         </section>
