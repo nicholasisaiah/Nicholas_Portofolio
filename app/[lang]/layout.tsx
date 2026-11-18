@@ -6,6 +6,7 @@ import { isLocale, locales, t } from "@/lib/i18n";
 import { ThemeScript } from "@/components/layout/ThemeScript";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { MotionProvider } from "@/components/motion/MotionProvider";
 import "../globals.css";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"], display: "swap" });
@@ -47,17 +48,19 @@ export default async function LangLayout({ children, params }: LayoutProps<"/[la
         <ThemeScript />
       </head>
       <body id="top" className="flex min-h-dvh flex-col">
-        <a
-          href="#main"
-          className="label sr-only z-50 rounded-pill bg-accent px-4 py-3 text-accent-ink focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
-        >
-          {t(ui.a11y.skipToContent, lang)}
-        </a>
-        <Navbar lang={lang} />
-        <main id="main" tabIndex={-1} className="flex-1 outline-none">
-          {children}
-        </main>
-        <Footer lang={lang} />
+        <MotionProvider>
+          <a
+            href="#main"
+            className="label sr-only z-50 rounded-pill bg-accent px-4 py-3 text-accent-ink focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+          >
+            {t(ui.a11y.skipToContent, lang)}
+          </a>
+          <Navbar lang={lang} />
+          <main id="main" tabIndex={-1} className="flex-1 outline-none">
+            {children}
+          </main>
+          <Footer lang={lang} />
+        </MotionProvider>
       </body>
     </html>
   );

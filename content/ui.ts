@@ -62,6 +62,7 @@ export const ui = {
     roleGroup: { en: "Group", id: "Kelompok" },
     roleIndividual: { en: "Individual", id: "Individu" },
     viewDetail: { en: "View project", id: "Lihat proyek" },
+    cursorView: { en: "View", id: "Lihat" },
     coverPending: { en: "Screenshot pending", id: "Tangkapan layar menyusul" },
   },
   experience: {

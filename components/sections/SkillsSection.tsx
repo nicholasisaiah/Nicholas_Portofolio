@@ -3,8 +3,9 @@ import { sections, ui } from "@/content/ui";
 import { t, type Locale } from "@/lib/i18n";
 import { Pill } from "@/components/ui/Pill";
 import { Section } from "@/components/ui/Section";
+import { RevealGroup, RevealItem } from "@/components/motion/Reveal";
+import { SkillsMarquee } from "@/components/motion/SkillsMarquee";
 
-/** Tool names extracted for the top strip (becomes an infinite marquee in Phase 2). */
 const toolNames = [
   "Next.js",
   "React",
@@ -26,35 +27,27 @@ export function SkillsSection({ lang }: { lang: Locale }) {
 
   return (
     <Section id="skills" title={title}>
-      <div
-        aria-label={t(ui.a11y.toolsList, lang)}
-        className="mb-10 flex flex-wrap gap-2 rounded-card border border-line bg-surface p-4"
-      >
-        {toolNames.map((tool) => (
-          <Pill key={tool}>{tool}</Pill>
-        ))}
-      </div>
+      <SkillsMarquee tools={toolNames} ariaLabel={t(ui.a11y.toolsList, lang)} />
 
-      <div className="grid gap-6 md:grid-cols-2">
+      <RevealGroup className="grid gap-6 md:grid-cols-2">
         {skillGroups.map((group) => (
-          <div
-            key={group.title.en}
-            className="rounded-card border border-line bg-surface p-6"
-          >
-            <h3 className="text-lg font-semibold text-ink">{t(group.title, lang)}</h3>
-            <ul className="mt-4 flex flex-wrap gap-2">
-              {group.items.map((item) => {
-                const label = typeof item === "string" ? item : t(item, lang);
-                return (
-                  <li key={label}>
-                    <Pill>{label}</Pill>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
+          <RevealItem key={group.title.en} className="h-full">
+            <div className="h-full rounded-card border border-line bg-surface p-6">
+              <h3 className="text-lg font-semibold text-ink">{t(group.title, lang)}</h3>
+              <ul className="mt-4 flex flex-wrap gap-2">
+                {group.items.map((item) => {
+                  const label = typeof item === "string" ? item : t(item, lang);
+                  return (
+                    <li key={label}>
+                      <Pill>{label}</Pill>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          </RevealItem>
         ))}
-      </div>
+      </RevealGroup>
     </Section>
   );
 }

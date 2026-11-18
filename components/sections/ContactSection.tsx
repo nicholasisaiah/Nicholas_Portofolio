@@ -5,6 +5,7 @@ import { t, type Locale } from "@/lib/i18n";
 import { buttonClass } from "@/components/ui/Button";
 import { CopyEmailButton } from "@/components/ui/CopyEmailButton";
 import { Section } from "@/components/ui/Section";
+import { MagneticButton } from "@/components/motion/MagneticButton";
 
 export function ContactSection({ lang }: { lang: Locale }) {
   const title = t(sections.find((s) => s.id === "contact")!.title, lang);
@@ -19,10 +20,12 @@ export function ContactSection({ lang }: { lang: Locale }) {
       </div>
 
       <div className="mt-8 flex flex-wrap items-center gap-3">
-        <a href={`mailto:${profile.email}`} className={buttonClass("primary")}>
-          <Mail aria-hidden className="size-4" strokeWidth={1.75} />
-          <span>{t(ui.contact.sendEmail, lang)}</span>
-        </a>
+        <MagneticButton>
+          <a href={`mailto:${profile.email}`} className={buttonClass("primary")}>
+            <Mail aria-hidden className="size-4" strokeWidth={1.75} />
+            <span>{t(ui.contact.sendEmail, lang)}</span>
+          </a>
+        </MagneticButton>
 
         <CopyEmailButton
           email={profile.email}
