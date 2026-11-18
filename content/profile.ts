@@ -9,8 +9,8 @@ export const profile: Profile = {
   github: "https://github.com/nicholasisaiah",
   linkedin: null,
   headline: {
-    en: "Hi, I’m Nicholas. I build web and mobile products, dig into data, and explain tech clearly.",
-    id: "Halo, saya Nicholas. Saya membangun produk web dan mobile, menggali data, dan menjelaskan teknologi dengan jelas.",
+    en: "Hi, I’m Nicholas. I build web and mobile products, work with data, and can explain technical things simply.",
+    id: "Halo, saya Nicholas. Saya membangun produk web dan mobile, mengolah data, dan mampu menjelaskan hal teknis secara sederhana.",
   },
   accentWord: { en: "build", id: "membangun" },
   sub: {
@@ -28,8 +28,8 @@ export const profile: Profile = {
       id: "Saya sudah merilis dua sistem full-stack: toko dan jurnal dwibahasa untuk sebuah merek alat tulis, serta sistem absensi dengan portal web dan aplikasi Android.",
     },
     {
-      en: "I also study machine learning; my clustering paper analyzed 42,436 sensor records.",
-      id: "Saya juga mendalami machine learning; makalah clustering saya menganalisis 42.436 data sensor.",
+      en: "I also have coursework experience in machine learning, including a clustering study on urban air quality and noise data.",
+      id: "Saya juga mempelajari dasar-dasar machine learning di perkuliahan, termasuk membuat studi pengelompokan data kualitas udara dan kebisingan.",
     },
     {
       en: "Outside class I work in event sales, present the university at schools, and announce on campus radio.",
@@ -72,10 +72,11 @@ export const profile: Profile = {
 export const metrics: Metric[] = [
   { value: 2, label: { en: "shipped full-stack systems", id: "sistem full-stack yang dirilis" } },
   {
-    value: 42436,
+    value: 100,
+    suffix: "+",
     label: {
-      en: "sensor records analyzed in a machine learning paper",
-      id: "data sensor dianalisis dalam makalah machine learning",
+      en: "products published on a live bilingual store",
+      id: "produk diterbitkan di toko online dwibahasa",
     },
   },
   {

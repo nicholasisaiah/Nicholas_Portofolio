@@ -239,61 +239,57 @@ export const projects: Project[] = [
       id: "Clustering Kualitas Udara dan Kebisingan Perkotaan",
     },
     summary: {
-      en: "Unsupervised learning study that clusters 42,436 sensor records and compares the clusters with self-reported comfort.",
-      id: "Studi unsupervised learning yang mengelompokkan 42.436 data sensor dan membandingkan klaster dengan tingkat kenyamanan yang dilaporkan sendiri.",
+      en: "Coursework study grouping air quality, noise, and wearable-sensor data to see how urban environments relate to comfort.",
+      id: "Studi perkuliahan yang mengelompokkan data kualitas udara, kebisingan, dan sensor tubuh untuk melihat hubungannya dengan kenyamanan.",
     },
     role: "individual",
     roleDetail: { en: "Individual project.", id: "Proyek individu." },
     context: {
-      en: "Machine Learning course. Data: air quality, noise, and body signals from 40 people in Nottingham, UK.",
-      id: "Mata kuliah Machine Learning. Data: kualitas udara, kebisingan, dan sinyal tubuh dari 40 orang di Nottingham, Inggris.",
+      en: "Machine Learning course. Used a public dataset of air quality, noise, and body signals from 40 people in Nottingham, UK.",
+      id: "Mata kuliah Machine Learning. Menggunakan dataset publik kualitas udara, kebisingan, dan sinyal tubuh dari 40 orang di Nottingham, Inggris.",
     },
     period: { en: "2026", id: "2026" },
     tech: ["Python", "pandas", "NumPy", "scikit-learn", "SciPy", "Matplotlib", "Seaborn"],
     facts: [
       {
-        en: "Explored the DigitalExposome dataset (42,436 rows, 11 sensor features, no missing values) and scaled all features with Min-Max scaling.",
-        id: "Mengeksplorasi dataset DigitalExposome (42.436 baris, 11 fitur sensor, tanpa nilai kosong) dan menskalakan semua fitur dengan Min-Max scaling.",
+        en: "Explored the public DigitalExposome dataset (no missing values) and scaled the features so different sensor units could be compared fairly.",
+        id: "Mengeksplorasi dataset publik DigitalExposome (tanpa nilai kosong) dan menskalakan fitur agar satuan sensor yang berbeda dapat dibandingkan secara adil.",
       },
       {
-        en: "K-Means on the full data; K-Medoids (implemented from scratch with Voronoi iteration) and Agglomerative Clustering (Ward) on an 8,000-row random sample.",
-        id: "K-Means pada seluruh data; K-Medoids (diimplementasikan dari nol dengan iterasi Voronoi) dan Agglomerative Clustering (Ward) pada sampel acak 8.000 baris.",
+        en: "Compared three grouping methods (K-Means, K-Medoids, and Agglomerative Clustering) and chose 3 groups as the clearest split.",
+        id: "Membandingkan tiga metode pengelompokan (K-Means, K-Medoids, dan Agglomerative Clustering) serta memilih 3 kelompok sebagai pembagian yang paling jelas.",
       },
       {
-        en: "k = 3 chosen by combining the Elbow method and Silhouette score (k = 2 to 10).",
-        id: "k = 3 dipilih dengan menggabungkan metode Elbow dan skor Silhouette (k = 2 hingga 10).",
-      },
-      {
-        en: "Evaluated with Silhouette, Davies-Bouldin, and Calinski-Harabasz, and visualized with PCA and a dendrogram.",
-        id: "Dievaluasi dengan Silhouette, Davies-Bouldin, dan Calinski-Harabasz, serta divisualisasikan dengan PCA dan dendrogram.",
+        en: "Visualized the groups with 2D charts and a dendrogram, then checked how they lined up with self-reported comfort.",
+        id: "Memvisualisasikan kelompok dengan grafik 2D dan dendrogram, lalu membandingkannya dengan tingkat kenyamanan yang dilaporkan partisipan.",
       },
     ],
     results: [
       {
-        en: "K-Means performed best overall (Silhouette 0.1775, Calinski-Harabasz 10,024.46); K-Medoids had the lowest Davies-Bouldin Index (1.726).",
-        id: "K-Means terbaik secara keseluruhan (Silhouette 0,1775, Calinski-Harabasz 10.024,46); K-Medoids memiliki Davies-Bouldin Index terendah (1,726).",
+        en: "K-Means produced the clearest overall grouping among the three methods tested.",
+        id: "K-Means menghasilkan pengelompokan yang paling jelas secara keseluruhan di antara tiga metode yang diuji.",
       },
       {
-        en: "The cluster with the most “very uncomfortable” records had 35.6% Label 1 (versus 17.3% and 12.4% elsewhere), while the third cluster had the most “very comfortable” records (45.9% Label 5).",
-        id: "Klaster dengan data “sangat tidak nyaman” terbanyak memiliki 35,6% Label 1 (dibandingkan 17,3% dan 12,4% di klaster lain), sedangkan klaster ketiga memiliki data “sangat nyaman” terbanyak (45,9% Label 5).",
+        en: "The least comfortable group had 35.6% “very uncomfortable” records (vs. 17.3% and 12.4% elsewhere), while the most comfortable group had 45.9% “very comfortable” records.",
+        id: "Kelompok yang paling tidak nyaman memiliki 35,6% data “sangat tidak nyaman” (dibandingkan 17,3% dan 12,4% di kelompok lain), sedangkan kelompok paling nyaman memiliki 45,9% data “sangat nyaman”.",
       },
       {
-        en: "Stated limitations: association is not causation, only 40 participants in one city, low Silhouette values, and a sampled comparison.",
-        id: "Keterbatasan yang dinyatakan: asosiasi bukan kausalitas, hanya 40 partisipan di satu kota, nilai Silhouette rendah, dan perbandingan berbasis sampel.",
+        en: "Stated limitations openly: this shows an association rather than cause-and-effect, and the data comes from 40 participants.",
+        id: "Keterbatasan yang dinyatakan secara terbuka: hasil ini menunjukkan hubungan (asosiasi), bukan sebab-akibat, dan datanya berasal dari 40 partisipan.",
       },
     ],
     lessons: [
       {
-        en: "Clustering results should be judged with several metrics and by interpretation, not by one score. Low Silhouette values (0.15–0.18) show that clusters overlap.",
-        id: "Hasil clustering harus dinilai dengan beberapa metrik dan interpretasi, bukan satu skor saja. Nilai Silhouette yang rendah (0,15–0,18) menunjukkan klaster saling tumpang tindih.",
+        en: "A single score is not enough—results should always be checked visually and alongside their limitations.",
+        id: "Satu angka skor saja tidak cukup—hasil harus selalu diperiksa secara visual dan disertai keterbatasannya.",
       },
       {
-        en: "Distance-based algorithms depend on feature scaling, and algorithms needing a full distance matrix grow in memory quickly—sampling is a trade-off that must be reported.",
-        id: "Algoritma berbasis jarak bergantung pada penskalaan fitur, dan algoritma yang memerlukan matriks jarak penuh cepat memakan memori—sampling adalah kompromi yang harus dilaporkan.",
+        en: "Scaling features and watching memory limits matter when comparing methods on larger tables.",
+        id: "Penyesuaian skala data dan batas memori penting diperhatikan saat membandingkan metode pada tabel berukuran besar.",
       },
       {
-        en: "Writing the paper taught me to explain technical choices clearly (why Min-Max, why k = 3).",
-        id: "Menulis makalah melatih saya menjelaskan pilihan teknis secara jelas (mengapa Min-Max, mengapa k = 3).",
+        en: "Practiced explaining why each step was chosen simply in a written report.",
+        id: "Melatih cara menjelaskan alasan di balik setiap langkah secara sederhana dalam laporan tertulis.",
       },
     ],
     nextSteps: [
