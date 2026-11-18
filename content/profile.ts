@@ -41,8 +41,10 @@ export const profile: Profile = {
     { en: "IT Support & Systems", id: "IT Support & Sistem" },
     { en: "Machine Learning & Data", id: "Machine Learning & Data" },
   ],
-  // TODO(nicholas): list the languages you speak and your level (not stated in PRD.md 2.6).
-  languages: { en: "To be added", id: "Akan ditambahkan" },
+  languages: {
+    en: "Indonesian (Native), English (Technical reading & documentation; basic speaking)",
+    id: "Bahasa Indonesia (Bahasa ibu), Bahasa Inggris (Membaca & dokumentasi teknis; percakapan dasar)",
+  },
   gpa: "3.67",
   education: [
     {
