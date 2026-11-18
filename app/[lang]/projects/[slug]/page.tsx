@@ -24,9 +24,10 @@ export async function generateMetadata({
 
   const title = t(project.title, lang);
   const description = t(project.summary, lang);
+  const fullTitle = `${title} | Nicholas Isaiah`;
 
   return {
-    title: `${title} | Nicholas Isaiah`,
+    title: fullTitle,
     description,
     alternates: {
       canonical: `/${lang}/projects/${slug}`,
@@ -35,6 +36,22 @@ export async function generateMetadata({
         id: `/id/projects/${slug}`,
         "x-default": `/en/projects/${slug}`,
       },
+    },
+    openGraph: {
+      type: "article",
+      locale: lang === "id" ? "id_ID" : "en_US",
+      title: fullTitle,
+      description,
+      url: `/${lang}/projects/${slug}`,
+      ...(project.cover.src
+        ? { images: [{ url: project.cover.src, alt: t(project.cover.alt, lang) }] }
+        : {}),
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: fullTitle,
+      description,
+      ...(project.cover.src ? { images: [project.cover.src] } : {}),
     },
   };
 }

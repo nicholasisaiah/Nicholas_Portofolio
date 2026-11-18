@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { notFound } from "next/navigation";
 import { ui } from "@/content/ui";
 import { isLocale, locales, t } from "@/lib/i18n";
+import { getSiteUrl } from "@/lib/site";
 import { ThemeScript } from "@/components/layout/ThemeScript";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -12,9 +13,6 @@ import "../globals.css";
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"], display: "swap" });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"], display: "swap" });
 
-// TODO(nicholas): set NEXT_PUBLIC_SITE_URL to the production domain in Phase 4.
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
-
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
 }
@@ -22,13 +20,29 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Promise<Metadata> {
   const { lang } = await params;
   if (!isLocale(lang)) return {};
+  const title = t(ui.meta.title, lang);
+  const description = t(ui.meta.description, lang);
+
   return {
-    metadataBase: new URL(siteUrl),
-    title: t(ui.meta.title, lang),
-    description: t(ui.meta.description, lang),
+    metadataBase: new URL(getSiteUrl()),
+    title,
+    description,
     alternates: {
       canonical: `/${lang}`,
       languages: { en: "/en", id: "/id", "x-default": "/en" },
+    },
+    openGraph: {
+      type: "website",
+      locale: lang === "id" ? "id_ID" : "en_US",
+      siteName: "Nicholas Isaiah",
+      title,
+      description,
+      url: `/${lang}`,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
     },
   };
 }
