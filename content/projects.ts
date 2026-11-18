@@ -51,8 +51,8 @@ export const projects: Project[] = [
     ],
     results: [
       {
-        en: "100+ products with variants and Buy-on-Shopee links.",
-        id: "100+ produk dengan varian dan tautan Beli di Shopee.",
+        en: "70+ products with variants and Buy-on-Shopee links.",
+        id: "70+ produk dengan varian dan tautan Beli di Shopee.",
       },
       { en: "23 journal articles published.", id: "23 artikel jurnal diterbitkan." },
     ],

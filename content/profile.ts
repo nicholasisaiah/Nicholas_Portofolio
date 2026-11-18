@@ -72,7 +72,7 @@ export const profile: Profile = {
 export const metrics: Metric[] = [
   { value: 2, label: { en: "shipped full-stack systems", id: "sistem full-stack yang dirilis" } },
   {
-    value: 100,
+    value: 70,
     suffix: "+",
     label: {
       en: "products published on a live bilingual store",
