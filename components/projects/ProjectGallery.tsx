@@ -167,12 +167,6 @@ export function ProjectGallery({
     }
   }
 
-  function handleWheel(e: React.WheelEvent<HTMLDivElement>) {
-    e.preventDefault();
-    const stepSize = e.deltaY < 0 ? 0.35 : -0.35;
-    applyZoom(zoom + stepSize);
-  }
-
   function handleDoubleClick() {
     if (zoom > 1) {
       resetView();
@@ -180,6 +174,36 @@ export function ProjectGallery({
       applyZoom(2);
     }
   }
+
+  // Lock background scroll (browser + Lenis) while the lightbox is open.
+  useEffect(() => {
+    if (activeIndex === null) return;
+    const htmlOverflow = document.documentElement.style.overflow;
+    const bodyOverflow = document.body.style.overflow;
+    document.documentElement.style.overflow = "hidden";
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.documentElement.style.overflow = htmlOverflow;
+      document.body.style.overflow = bodyOverflow;
+    };
+  }, [activeIndex]);
+
+  // Non-passive wheel listener so zooming never scrolls the page behind.
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (activeIndex === null || !stage) return;
+
+    const onWheel = (e: WheelEvent) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const stepSize = e.deltaY < 0 ? 0.35 : -0.35;
+      applyZoom(zoom + stepSize);
+    };
+
+    stage.addEventListener("wheel", onWheel, { passive: false });
+    return () => stage.removeEventListener("wheel", onWheel);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeIndex, zoom]);
 
   useEffect(() => {
     if (activeIndex === null) return;
@@ -287,6 +311,7 @@ export function ProjectGallery({
         {activeImage && (
           <motion.div
             ref={dialogRef}
+            data-lenis-prevent
             role="dialog"
             aria-modal="true"
             aria-label={activeImage.caption}
@@ -382,7 +407,6 @@ export function ProjectGallery({
                 onPointerMove={handlePointerMove}
                 onPointerUp={handlePointerUp}
                 onPointerCancel={handlePointerUp}
-                onWheel={handleWheel}
                 onDoubleClick={handleDoubleClick}
                 className={`relative h-[calc(90dvh-68px)] w-full touch-none select-none overflow-hidden bg-bg ${stageCursor}`}
               >
