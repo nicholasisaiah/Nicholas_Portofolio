@@ -14,6 +14,13 @@ export const certificates: Certificate[] = [
       id: "Kursus 40 jam (sertifikat kehadiran): baris perintah Linux, pengelolaan berkas, pengguna & izin, serta pemantauan proses dan layanan sistem.",
     },
     verifyUrl: "https://www.credly.com/badges/aaedab89-f7a6-4bb5-8864-1bfd81c985eb",
+    image: {
+      src: "/images/certificates/redhat-rh124.jpeg",
+      alt: {
+        en: "Red Hat System Administration I (RH124) certificate of attendance",
+        id: "Sertifikat kehadiran Red Hat System Administration I (RH124)",
+      },
+    },
   },
   {
     title: {
@@ -27,6 +34,13 @@ export const certificates: Certificate[] = [
       id: "Lulus ujian akhir (11 jam): alur analisis data, SQL/NoSQL, Excel, Tableau, dan pengantar machine learning.",
     },
     verifyUrl: "https://www.dicoding.com/certificates/6RPNR6JL8X2M",
+    image: {
+      src: "/images/certificates/dicoding-data-science.jpeg",
+      alt: {
+        en: "Dicoding Data Science Fundamentals certificate",
+        id: "Sertifikat Belajar Dasar Data Science Dicoding",
+      },
+    },
   },
   {
     title: {
@@ -40,6 +54,13 @@ export const certificates: Certificate[] = [
       id: "Peserta: membahas peran AI dalam pengembangan web modern, yang kemudian diterapkan sebagai alat bantu di Vienna Stationery.",
     },
     verifyUrl: null,
+    image: {
+      src: "/images/certificates/gdsc-tech-talk.jpeg",
+      alt: {
+        en: "GDSC Widyatama Tech Talk 4.0 certificate",
+        id: "Sertifikat Tech Talk 4.0 GDSC Widyatama",
+      },
+    },
   },
   {
     title: {
@@ -53,5 +74,12 @@ export const certificates: Certificate[] = [
       id: "Peserta: dasar-dasar investasi pasar modal, literasi keuangan, dan pola pikir jangka panjang.",
     },
     verifyUrl: null,
+    image: {
+      src: "/images/certificates/capital-market-seminar.jpeg",
+      alt: {
+        en: "Capital Market Investment Seminar certificate",
+        id: "Sertifikat Seminar Pengenalan Investasi Pasar Modal",
+      },
+    },
   },
 ];

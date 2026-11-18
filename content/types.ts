@@ -76,6 +76,7 @@ export interface Certificate {
   date: Localized;
   description: Localized;
   verifyUrl: string | null;
+  image: { src: string; alt: Localized };
 }
 
 export interface Metric {
