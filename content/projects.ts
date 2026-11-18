@@ -197,7 +197,7 @@ export const projects: Project[] = [
       id: "Demo live sedang offline; lihat tangkapan layar di bawah.",
     },
     cover: {
-      src: null, // TODO(nicholas): add public/images/projects/attendance-system/cover.webp (blur any personal data)
+      src: "/images/projects/attendance-system/admin-dashboard.jpeg",
       alt: {
         en: "Attendance system admin dashboard",
         id: "Dasbor admin sistem absensi",
@@ -205,19 +205,29 @@ export const projects: Project[] = [
     },
     gallery: [
       {
-        src: null, // TODO(nicholas): add public/images/projects/attendance-system/admin-dashboard.webp (blur any personal data)
-        alt: { en: "Attendance admin dashboard", id: "Dasbor admin sistem absensi" },
-        caption: { en: "Admin dashboard", id: "Dasbor admin" },
+        src: "/images/projects/attendance-system/admin-dashboard.jpeg",
+        alt: { en: "Attendance admin dashboard and weekly chart", id: "Dasbor admin dan grafik mingguan sistem absensi" },
+        caption: { en: "Admin Portal: attendance overview and weekly chart", id: "Portal Admin: ringkasan absensi dan grafik mingguan" },
       },
       {
-        src: null, // TODO(nicholas): add public/images/projects/attendance-system/student-data.webp (blur any personal data)
-        alt: { en: "Student attendance data table", id: "Tabel data kehadiran siswa" },
-        caption: { en: "Student data and recap", id: "Data siswa dan rekap" },
+        src: "/images/projects/attendance-system/student-data.jpeg",
+        alt: { en: "Student attendance data table and Fingerprint ID", id: "Tabel data siswa dan Fingerprint ID" },
+        caption: { en: "Admin Portal: student data and Fingerprint ID", id: "Portal Admin: data siswa dan Fingerprint ID" },
       },
       {
-        src: null, // TODO(nicholas): add public/images/projects/attendance-system/mobile.webp
-        alt: { en: "Attendance Android app screens", id: "Tampilan aplikasi Android absensi" },
-        caption: { en: "Mobile screens", id: "Tampilan mobile" },
+        src: "/images/projects/attendance-system/mobile-home.jpeg",
+        alt: { en: "Attendance Android app home and announcements", id: "Beranda dan pengumuman aplikasi Android absensi" },
+        caption: { en: "Mobile: student home & announcements", id: "Mobile: beranda siswa & pengumuman" },
+      },
+      {
+        src: "/images/projects/attendance-system/mobile-detail.jpeg",
+        alt: { en: "Attendance Android app attendance detail (93%)", id: "Detail kehadiran aplikasi Android absensi (93%)" },
+        caption: { en: "Mobile: attendance detail (93%)", id: "Mobile: detail kehadiran (93%)" },
+      },
+      {
+        src: "/images/projects/attendance-system/mobile-schedule.jpeg",
+        alt: { en: "Attendance Android app class schedule", id: "Jadwal pelajaran di aplikasi Android absensi" },
+        caption: { en: "Mobile: class schedule", id: "Mobile: jadwal pelajaran" },
       },
     ],
     featured: true,
@@ -302,7 +312,7 @@ export const projects: Project[] = [
       // TODO(nicholas): add GitHub repo link for the notebook.
     ],
     cover: {
-      src: null, // TODO(nicholas): add public/images/projects/ml-clustering-paper/cover.webp (PCA figure)
+      src: "/images/projects/ml-clustering-paper/pca.jpeg",
       alt: {
         en: "PCA plot of the three clusters",
         id: "Plot PCA dari tiga klaster",
@@ -310,24 +320,24 @@ export const projects: Project[] = [
     },
     gallery: [
       {
-        src: null, // TODO(nicholas): add public/images/projects/ml-clustering-paper/pca.webp
-        alt: { en: "PCA plot of the three clusters", id: "Plot PCA dari tiga klaster" },
-        caption: { en: "PCA clusters", id: "Klaster PCA" },
+        src: "/images/projects/ml-clustering-paper/pca.jpeg",
+        alt: { en: "Clusters of the three algorithms in 2D (PCA)", id: "Klaster tiga algoritma dalam 2D (PCA)" },
+        caption: { en: "Clusters of the three algorithms in 2D (PCA)", id: "Klaster tiga algoritma dalam 2D (PCA)" },
       },
       {
-        src: null, // TODO(nicholas): add public/images/projects/ml-clustering-paper/dendrogram.webp
-        alt: { en: "Hierarchical clustering dendrogram", id: "Dendrogram hierarchical clustering" },
-        caption: { en: "Dendrogram", id: "Dendrogram" },
+        src: "/images/projects/ml-clustering-paper/dendrogram.jpeg",
+        alt: { en: "Dendrogram of Agglomerative Clustering (500 samples)", id: "Dendrogram Agglomerative Clustering (500 sampel)" },
+        caption: { en: "Dendrogram of Agglomerative Clustering (500 samples)", id: "Dendrogram Agglomerative Clustering (500 sampel)" },
       },
       {
-        src: null, // TODO(nicholas): add public/images/projects/ml-clustering-paper/label-share.webp
-        alt: { en: "Comfort label-share chart across clusters", id: "Grafik proporsi label kenyamanan per klaster" },
-        caption: { en: "Label-share chart", id: "Grafik proporsi label" },
+        src: "/images/projects/ml-clustering-paper/label-share.jpeg",
+        alt: { en: "Comfort labels inside each K-Means cluster", id: "Label kenyamanan di dalam setiap klaster K-Means" },
+        caption: { en: "Comfort labels inside each K-Means cluster", id: "Label kenyamanan di dalam setiap klaster K-Means" },
       },
       {
-        src: null, // TODO(nicholas): add public/images/projects/ml-clustering-paper/comparison-table.webp
-        alt: { en: "Clustering evaluation comparison table", id: "Tabel perbandingan evaluasi klaster" },
-        caption: { en: "Comparison table", id: "Tabel perbandingan" },
+        src: "/images/projects/ml-clustering-paper/comparison-table.png",
+        alt: { en: "Comparison of the three clustering algorithms", id: "Perbandingan tiga algoritma clustering" },
+        caption: { en: "Comparison of the three algorithms", id: "Perbandingan tiga algoritma" },
       },
     ],
     featured: true,
