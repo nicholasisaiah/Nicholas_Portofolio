@@ -92,8 +92,8 @@ export const ui = {
     backToTop: { en: "Back to top", id: "Kembali ke atas" },
   },
   language: {
-    /** Visible label on the toggle: the language you switch TO. */
-    target: { en: "ID", id: "EN" },
+    en: { en: "EN", id: "EN" },
+    id: { en: "ID", id: "ID" },
   },
   notFound: {
     eyebrow: { en: "Error 404", id: "Error 404" },

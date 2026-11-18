@@ -18,7 +18,17 @@ function ToggleLink({ lang, href }: { lang: Locale; href: string }) {
       aria-label={t(ui.a11y.switchLanguage, lang)}
       className={className}
     >
-      {t(ui.language.target, lang)}
+      <span className="inline-flex items-center gap-1.5">
+        <span className={lang === "en" ? "font-semibold text-ink" : "text-muted"}>
+          {t(ui.language.en, lang)}
+        </span>
+        <span aria-hidden className="text-line">
+          /
+        </span>
+        <span className={lang === "id" ? "font-semibold text-ink" : "text-muted"}>
+          {t(ui.language.id, lang)}
+        </span>
+      </span>
     </Link>
   );
 }

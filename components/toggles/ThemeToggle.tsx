@@ -40,9 +40,9 @@ export function ThemeToggle({ lang }: { lang: Locale }) {
       title={label}
       className="inline-flex size-11 items-center justify-center rounded-pill text-ink hover:bg-line/60"
     >
-      {/* Both icons render; CSS picks one, so the first paint is always correct. */}
-      <Moon aria-hidden className="size-[18px] dark:hidden" strokeWidth={1.75} />
-      <Sun aria-hidden className="hidden size-[18px] dark:block" strokeWidth={1.75} />
+      {/* Show the icon for the active theme: Sun in light mode, Moon in dark mode. */}
+      <Sun aria-hidden className="size-[18px] dark:hidden" strokeWidth={1.75} />
+      <Moon aria-hidden className="hidden size-[18px] dark:block" strokeWidth={1.75} />
     </button>
   );
 }
