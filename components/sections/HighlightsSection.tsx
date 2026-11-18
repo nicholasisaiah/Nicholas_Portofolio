@@ -12,8 +12,8 @@ export function HighlightsSection({ lang }: { lang: Locale }) {
     <Section id="highlights" title={title}>
       <dl>
         <RevealGroup className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {metrics.map((metric) => (
-            <RevealItem key={metric.label.en} className="h-full">
+          {metrics.map((metric, idx) => (
+            <RevealItem key={idx} className="h-full">
               <div className="flex h-full flex-col justify-between rounded-card border border-line bg-surface p-6">
                 <dt className="order-2 mt-4 text-[15px] leading-snug text-muted">
                   {t(metric.label, lang)}

@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { dur, ease, stagger } from "@/lib/motion";
 
-const viewport = { once: true, amount: 0.2 } as const;
+const viewport = { once: true, amount: "some" } as const;
 
 export function Reveal({
   children,

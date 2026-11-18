@@ -9,8 +9,8 @@ export const profile: Profile = {
   github: "https://github.com/nicholasisaiah",
   linkedin: null,
   headline: {
-    en: "Hi, I’m Nicholas. I build web and mobile products, work with data, and can explain technical things simply.",
-    id: "Halo, saya Nicholas. Saya membangun produk web dan mobile, mengolah data, dan mampu menjelaskan hal teknis secara sederhana.",
+    en: "Hi, I’m Nicholas. I build web and mobile products, work with data, and communicate clearly with teams and users.",
+    id: "Halo, saya Nicholas. Saya membangun produk web dan mobile, mengolah data, serta berkomunikasi dengan jelas bersama tim dan pengguna.",
   },
   accentWord: { en: "build", id: "membangun" },
   sub: {
