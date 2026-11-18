@@ -1,0 +1,234 @@
+import type { Project } from "./types";
+
+/** Source of truth: PRD.md section 2.6. Do not add facts that are not there. */
+export const projects: Project[] = [
+  {
+    slug: "vienna-stationery",
+    title: { en: "Vienna Stationery Website", id: "Website Vienna Stationery" },
+    summary: {
+      en: "Bilingual (Indonesian and English) full-stack shop and journal for an aesthetic stationery brand.",
+      id: "Toko dan jurnal full-stack dwibahasa (Indonesia dan Inggris) untuk merek alat tulis estetik.",
+    },
+    role: "group",
+    roleDetail: {
+      en: "Designed and built the entire website, using AI as a development aid. A teammate handled social media and the written paper.",
+      id: "Merancang dan membangun seluruh website, dengan AI sebagai alat bantu pengembangan. Rekan tim menangani media sosial dan makalah tertulis.",
+    },
+    context: {
+      en: "Group project for a Digital Marketing course. Current goal: attract visitors and rank on the first page of Google.",
+      id: "Proyek kelompok untuk mata kuliah Digital Marketing. Tujuan saat ini: menarik pengunjung dan masuk halaman pertama Google.",
+    },
+    period: {
+      en: "September 2026 – present (in progress)",
+      id: "September 2026 – sekarang (sedang berjalan)",
+    },
+    tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase", "PostgreSQL", "Vercel"],
+    facts: [
+      {
+        en: "Own translation files with a language switch remembered by the browser.",
+        id: "File terjemahan sendiri dengan pengalih bahasa yang diingat oleh browser.",
+      },
+      {
+        en: "Journal with archive and tag filters.",
+        id: "Jurnal dengan arsip dan filter tag.",
+      },
+      {
+        en: "Likes and comments backed by Supabase with Row Level Security.",
+        id: "Fitur suka dan komentar berbasis Supabase dengan Row Level Security.",
+      },
+      {
+        en: "Newsletter sign-up through an API route.",
+        id: "Pendaftaran newsletter melalui API route.",
+      },
+      {
+        en: "Auto-deploy from GitHub to Vercel, custom domain, and visitor analytics.",
+        id: "Deploy otomatis dari GitHub ke Vercel, domain kustom, dan analitik pengunjung.",
+      },
+      {
+        en: "SEO set-up: sitemap, robots, structured data, and link previews.",
+        id: "Pengaturan SEO: sitemap, robots, structured data, dan pratinjau tautan.",
+      },
+    ],
+    results: [
+      {
+        en: "70+ products with variants and Buy-on-Shopee links.",
+        id: "70+ produk dengan varian dan tautan Beli di Shopee.",
+      },
+      { en: "23 journal articles published.", id: "23 artikel jurnal diterbitkan." },
+    ],
+    lessons: [
+      {
+        en: "A website is design and wording as much as code.",
+        id: "Website adalah soal desain dan kata-kata, sama pentingnya dengan kode.",
+      },
+      {
+        en: "Using AI speeds up work, but direction, review, and testing stay with the builder.",
+        id: "AI mempercepat pekerjaan, tetapi arah, review, dan pengujian tetap tanggung jawab pembuatnya.",
+      },
+      { en: "SEO compounds slowly.", id: "Hasil SEO bertumbuh perlahan." },
+    ],
+    links: [
+      { label: { en: "Live site", id: "Situs live" }, href: "https://viennastationery.my.id" },
+      {
+        label: { en: "GitHub", id: "GitHub" },
+        href: "https://github.com/nicholasisaiah/viennastationery-webs",
+      },
+    ],
+    cover: {
+      src: null, // TODO(nicholas): add public/images/projects/vienna-stationery/cover.webp
+      alt: {
+        en: "Vienna Stationery website home page",
+        id: "Halaman utama website Vienna Stationery",
+      },
+    },
+    featured: true,
+  },
+  {
+    slug: "attendance-system",
+    title: { en: "Web Attendance Management System", id: "Sistem Manajemen Absensi Berbasis Web" },
+    summary: {
+      en: "A web admin portal and an Android app that turn raw fingerprint-machine logs (CSV) into attendance records that admins and students follow in real time.",
+      id: "Portal admin web dan aplikasi Android yang mengubah log mentah mesin sidik jari (CSV) menjadi data absensi yang dipantau admin dan siswa secara real time.",
+    },
+    role: "group",
+    // TODO(nicholas): replace with the exact part you built.
+    roleDetail: {
+      en: "Development team member (group of 5).",
+      id: "Anggota tim pengembang (kelompok 5 orang).",
+    },
+    context: {
+      en: "Capstone project at Universitas Tarumanagara, with SMK Asisi as the case study.",
+      id: "Proyek Capstone di Universitas Tarumanagara, dengan SMK Asisi sebagai studi kasus.",
+    },
+    period: { en: "April – June 2026 (8 weeks)", id: "April – Juni 2026 (8 minggu)" },
+    tech: ["Next.js", "Flutter", "Supabase", "PostgreSQL", "Vercel", "Figma", "GitHub"],
+    facts: [
+      {
+        en: "Admin portal: weekly chart; student, class, and schedule management; announcements; CSV import; daily Present/Late/Absent recap; dark mode; sorting.",
+        id: "Portal admin: grafik mingguan; pengelolaan siswa, kelas, dan jadwal; pengumuman; impor CSV; rekap harian Hadir/Terlambat/Absen; mode gelap; pengurutan.",
+      },
+      {
+        en: "Android app: attendance history and percentage, schedule, real-time announcements, profile, change password.",
+        id: "Aplikasi Android: riwayat dan persentase kehadiran, jadwal, pengumuman real time, profil, ganti kata sandi.",
+      },
+      {
+        en: "Row Level Security separates admin and student access.",
+        id: "Row Level Security memisahkan akses admin dan siswa.",
+      },
+    ],
+    results: [
+      {
+        en: "Real-time sync verified with simulated data for 86 students, with no data loss.",
+        id: "Sinkronisasi real time diverifikasi dengan data simulasi 86 siswa, tanpa kehilangan data.",
+      },
+      {
+        en: "All three supervisor recommendations implemented.",
+        id: "Ketiga rekomendasi dosen pembimbing telah diterapkan.",
+      },
+    ],
+    lessons: [
+      {
+        en: "Test security rules from the user’s point of view.",
+        id: "Uji aturan keamanan dari sudut pandang pengguna.",
+      },
+      { en: "Design the database early.", id: "Rancang database sejak awal." },
+      {
+        en: "Coordinate to avoid merge conflicts.",
+        id: "Berkoordinasi untuk menghindari merge conflict.",
+      },
+    ],
+    nextSteps: [
+      { en: "iOS version", id: "Versi iOS" },
+      { en: "Push notifications", id: "Notifikasi push" },
+      {
+        en: "Automatic fingerprint-machine integration",
+        id: "Integrasi otomatis dengan mesin sidik jari",
+      },
+      { en: "Automated testing", id: "Pengujian otomatis" },
+    ],
+    links: [
+      {
+        label: { en: "GitHub", id: "GitHub" },
+        href: "https://github.com/nicholasisaiah/Aplikasi_Attendance",
+      },
+    ],
+    note: {
+      en: "Live demo is offline; screenshots below.",
+      id: "Demo live sedang offline; lihat tangkapan layar di bawah.",
+    },
+    cover: {
+      src: null, // TODO(nicholas): add public/images/projects/attendance-system/cover.webp (blur any personal data)
+      alt: {
+        en: "Attendance system admin dashboard",
+        id: "Dasbor admin sistem absensi",
+      },
+    },
+    featured: true,
+  },
+  {
+    slug: "ml-clustering-paper",
+    title: {
+      en: "Urban Air Quality and Noise Clustering",
+      id: "Clustering Kualitas Udara dan Kebisingan Perkotaan",
+    },
+    summary: {
+      en: "Unsupervised learning study that clusters 42,436 sensor records and compares the clusters with self-reported comfort.",
+      id: "Studi unsupervised learning yang mengelompokkan 42.436 data sensor dan membandingkan klaster dengan tingkat kenyamanan yang dilaporkan sendiri.",
+    },
+    role: "individual",
+    roleDetail: { en: "Individual project.", id: "Proyek individu." },
+    context: {
+      en: "Machine Learning course. Data: air quality, noise, and body signals from 40 people in Nottingham, UK.",
+      id: "Mata kuliah Machine Learning. Data: kualitas udara, kebisingan, dan sinyal tubuh dari 40 orang di Nottingham, Inggris.",
+    },
+    period: { en: "2026", id: "2026" },
+    tech: ["Python", "pandas", "NumPy", "scikit-learn", "SciPy", "Matplotlib", "Seaborn"],
+    facts: [
+      {
+        en: "K-Means on the full data; K-Medoids (implemented from scratch with Voronoi iteration) and Agglomerative Clustering (Ward) on an 8,000-row random sample.",
+        id: "K-Means pada seluruh data; K-Medoids (diimplementasikan dari nol dengan iterasi Voronoi) dan Agglomerative Clustering (Ward) pada sampel acak 8.000 baris.",
+      },
+      {
+        en: "k = 3 chosen with the Elbow and Silhouette methods.",
+        id: "k = 3 dipilih dengan metode Elbow dan Silhouette.",
+      },
+      {
+        en: "Evaluated with Silhouette, Davies-Bouldin, and Calinski-Harabasz.",
+        id: "Dievaluasi dengan Silhouette, Davies-Bouldin, dan Calinski-Harabasz.",
+      },
+    ],
+    results: [
+      {
+        en: "K-Means performed best overall (Silhouette 0.1775, Calinski-Harabasz 10,024.46).",
+        id: "K-Means terbaik secara keseluruhan (Silhouette 0,1775, Calinski-Harabasz 10.024,46).",
+      },
+      {
+        en: "The cluster with the most “very uncomfortable” records had 35.6% Label 1, versus 17.3% and 12.4% in the others.",
+        id: "Klaster dengan data “sangat tidak nyaman” terbanyak memiliki 35,6% Label 1, dibandingkan 17,3% dan 12,4% pada klaster lain.",
+      },
+      {
+        en: "Stated limitations: association is not causation, only 40 participants, low Silhouette values, and a sampled comparison.",
+        id: "Keterbatasan yang dinyatakan: asosiasi bukan kausalitas, hanya 40 partisipan, nilai Silhouette rendah, dan perbandingan berbasis sampel.",
+      },
+    ],
+    // TODO(nicholas): add 1–3 lessons for this project (none are listed in PRD.md 2.6).
+    lessons: [],
+    links: [
+      {
+        label: { en: "Dataset", id: "Dataset" },
+        href: "https://data.mendeley.com/datasets/mbwxy48223/1",
+      },
+      // TODO(nicholas): add GitHub repo link for the notebook.
+    ],
+    cover: {
+      src: null, // TODO(nicholas): add public/images/projects/ml-clustering-paper/cover.webp (PCA figure)
+      alt: {
+        en: "PCA plot of the three clusters",
+        id: "Plot PCA dari tiga klaster",
+      },
+    },
+    featured: true,
+  },
+];
+
+export const getProject = (slug: string) => projects.find((p) => p.slug === slug);
