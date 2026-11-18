@@ -36,6 +36,12 @@ export interface ProjectLink {
   href: string;
 }
 
+export interface ProjectImage {
+  src: string | null;
+  alt: Localized;
+  caption: Localized;
+}
+
 export interface Project {
   slug: string;
   title: Localized;
@@ -52,6 +58,7 @@ export interface Project {
   links: ProjectLink[];
   note?: Localized;
   cover: { src: string | null; alt: Localized };
+  gallery: ProjectImage[];
   featured: boolean;
 }
 

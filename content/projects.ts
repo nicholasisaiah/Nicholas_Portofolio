@@ -81,6 +81,33 @@ export const projects: Project[] = [
         id: "Halaman utama website Vienna Stationery",
       },
     },
+    gallery: [
+      {
+        src: null, // TODO(nicholas): add public/images/projects/vienna-stationery/home.webp
+        alt: { en: "Vienna Stationery home page", id: "Halaman utama Vienna Stationery" },
+        caption: { en: "Home page", id: "Halaman utama" },
+      },
+      {
+        src: null, // TODO(nicholas): add public/images/projects/vienna-stationery/shop.webp
+        alt: { en: "Vienna Stationery shop page", id: "Halaman toko Vienna Stationery" },
+        caption: { en: "Shop catalog with variants", id: "Katalog toko dengan varian" },
+      },
+      {
+        src: null, // TODO(nicholas): add public/images/projects/vienna-stationery/journal.webp
+        alt: { en: "Vienna Stationery journal archive", id: "Arsip jurnal Vienna Stationery" },
+        caption: { en: "Journal archive and tag filters", id: "Arsip jurnal dan filter tag" },
+      },
+      {
+        src: null, // TODO(nicholas): add public/images/projects/vienna-stationery/article.webp
+        alt: { en: "Vienna Stationery journal article with video", id: "Artikel jurnal dengan video" },
+        caption: { en: "Article with video", id: "Artikel dengan video" },
+      },
+      {
+        src: null, // TODO(nicholas): add public/images/projects/vienna-stationery/mobile.webp
+        alt: { en: "Vienna Stationery mobile views", id: "Tampilan mobile Vienna Stationery" },
+        caption: { en: "Mobile views", id: "Tampilan mobile" },
+      },
+    ],
     featured: true,
   },
   {
@@ -163,6 +190,23 @@ export const projects: Project[] = [
         id: "Dasbor admin sistem absensi",
       },
     },
+    gallery: [
+      {
+        src: null, // TODO(nicholas): add public/images/projects/attendance-system/admin-dashboard.webp (blur any personal data)
+        alt: { en: "Attendance admin dashboard", id: "Dasbor admin sistem absensi" },
+        caption: { en: "Admin dashboard", id: "Dasbor admin" },
+      },
+      {
+        src: null, // TODO(nicholas): add public/images/projects/attendance-system/student-data.webp (blur any personal data)
+        alt: { en: "Student attendance data table", id: "Tabel data kehadiran siswa" },
+        caption: { en: "Student data and recap", id: "Data siswa dan rekap" },
+      },
+      {
+        src: null, // TODO(nicholas): add public/images/projects/attendance-system/mobile.webp
+        alt: { en: "Attendance Android app screens", id: "Tampilan aplikasi Android absensi" },
+        caption: { en: "Mobile screens", id: "Tampilan mobile" },
+      },
+    ],
     featured: true,
   },
   {
@@ -227,6 +271,28 @@ export const projects: Project[] = [
         id: "Plot PCA dari tiga klaster",
       },
     },
+    gallery: [
+      {
+        src: null, // TODO(nicholas): add public/images/projects/ml-clustering-paper/pca.webp
+        alt: { en: "PCA plot of the three clusters", id: "Plot PCA dari tiga klaster" },
+        caption: { en: "PCA clusters", id: "Klaster PCA" },
+      },
+      {
+        src: null, // TODO(nicholas): add public/images/projects/ml-clustering-paper/dendrogram.webp
+        alt: { en: "Hierarchical clustering dendrogram", id: "Dendrogram hierarchical clustering" },
+        caption: { en: "Dendrogram", id: "Dendrogram" },
+      },
+      {
+        src: null, // TODO(nicholas): add public/images/projects/ml-clustering-paper/label-share.webp
+        alt: { en: "Comfort label-share chart across clusters", id: "Grafik proporsi label kenyamanan per klaster" },
+        caption: { en: "Label-share chart", id: "Grafik proporsi label" },
+      },
+      {
+        src: null, // TODO(nicholas): add public/images/projects/ml-clustering-paper/comparison-table.webp
+        alt: { en: "Clustering evaluation comparison table", id: "Tabel perbandingan evaluasi klaster" },
+        caption: { en: "Comparison table", id: "Tabel perbandingan" },
+      },
+    ],
     featured: true,
   },
 ];
