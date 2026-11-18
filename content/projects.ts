@@ -118,10 +118,9 @@ export const projects: Project[] = [
       id: "Portal admin web dan aplikasi Android yang mengubah log mentah mesin sidik jari (CSV) menjadi data absensi yang dipantau admin dan siswa secara real time.",
     },
     role: "group",
-    // TODO(nicholas): replace with the exact part you built.
     roleDetail: {
-      en: "Development team member (group of 5).",
-      id: "Anggota tim pengembang (kelompok 5 orang).",
+      en: "Development team member (group of 5): designed the database schema, authentication, and Row Level Security; optimized data retrieval and Realtime sync; tested integration with simulated data for 86 students; deployed to Vercel.",
+      id: "Anggota tim pengembang (kelompok 5 orang): merancang skema database, autentikasi, dan Row Level Security; mengoptimalkan pengambilan data dan sinkronisasi Realtime; menguji integrasi dengan data simulasi 86 siswa; deploy ke Vercel.",
     },
     context: {
       en: "Capstone project at Universitas Tarumanagara, with SMK Asisi as the case study.",
@@ -229,34 +228,58 @@ export const projects: Project[] = [
     tech: ["Python", "pandas", "NumPy", "scikit-learn", "SciPy", "Matplotlib", "Seaborn"],
     facts: [
       {
+        en: "Explored the DigitalExposome dataset (42,436 rows, 11 sensor features, no missing values) and scaled all features with Min-Max scaling.",
+        id: "Mengeksplorasi dataset DigitalExposome (42.436 baris, 11 fitur sensor, tanpa nilai kosong) dan menskalakan semua fitur dengan Min-Max scaling.",
+      },
+      {
         en: "K-Means on the full data; K-Medoids (implemented from scratch with Voronoi iteration) and Agglomerative Clustering (Ward) on an 8,000-row random sample.",
         id: "K-Means pada seluruh data; K-Medoids (diimplementasikan dari nol dengan iterasi Voronoi) dan Agglomerative Clustering (Ward) pada sampel acak 8.000 baris.",
       },
       {
-        en: "k = 3 chosen with the Elbow and Silhouette methods.",
-        id: "k = 3 dipilih dengan metode Elbow dan Silhouette.",
+        en: "k = 3 chosen by combining the Elbow method and Silhouette score (k = 2 to 10).",
+        id: "k = 3 dipilih dengan menggabungkan metode Elbow dan skor Silhouette (k = 2 hingga 10).",
       },
       {
-        en: "Evaluated with Silhouette, Davies-Bouldin, and Calinski-Harabasz.",
-        id: "Dievaluasi dengan Silhouette, Davies-Bouldin, dan Calinski-Harabasz.",
+        en: "Evaluated with Silhouette, Davies-Bouldin, and Calinski-Harabasz, and visualized with PCA and a dendrogram.",
+        id: "Dievaluasi dengan Silhouette, Davies-Bouldin, dan Calinski-Harabasz, serta divisualisasikan dengan PCA dan dendrogram.",
       },
     ],
     results: [
       {
-        en: "K-Means performed best overall (Silhouette 0.1775, Calinski-Harabasz 10,024.46).",
-        id: "K-Means terbaik secara keseluruhan (Silhouette 0,1775, Calinski-Harabasz 10.024,46).",
+        en: "K-Means performed best overall (Silhouette 0.1775, Calinski-Harabasz 10,024.46); K-Medoids had the lowest Davies-Bouldin Index (1.726).",
+        id: "K-Means terbaik secara keseluruhan (Silhouette 0,1775, Calinski-Harabasz 10.024,46); K-Medoids memiliki Davies-Bouldin Index terendah (1,726).",
       },
       {
-        en: "The cluster with the most “very uncomfortable” records had 35.6% Label 1, versus 17.3% and 12.4% in the others.",
-        id: "Klaster dengan data “sangat tidak nyaman” terbanyak memiliki 35,6% Label 1, dibandingkan 17,3% dan 12,4% pada klaster lain.",
+        en: "The cluster with the most “very uncomfortable” records had 35.6% Label 1 (versus 17.3% and 12.4% elsewhere), while the third cluster had the most “very comfortable” records (45.9% Label 5).",
+        id: "Klaster dengan data “sangat tidak nyaman” terbanyak memiliki 35,6% Label 1 (dibandingkan 17,3% dan 12,4% di klaster lain), sedangkan klaster ketiga memiliki data “sangat nyaman” terbanyak (45,9% Label 5).",
       },
       {
-        en: "Stated limitations: association is not causation, only 40 participants, low Silhouette values, and a sampled comparison.",
-        id: "Keterbatasan yang dinyatakan: asosiasi bukan kausalitas, hanya 40 partisipan, nilai Silhouette rendah, dan perbandingan berbasis sampel.",
+        en: "Stated limitations: association is not causation, only 40 participants in one city, low Silhouette values, and a sampled comparison.",
+        id: "Keterbatasan yang dinyatakan: asosiasi bukan kausalitas, hanya 40 partisipan di satu kota, nilai Silhouette rendah, dan perbandingan berbasis sampel.",
       },
     ],
-    // TODO(nicholas): add 1–3 lessons for this project (none are listed in PRD.md 2.6).
-    lessons: [],
+    lessons: [
+      {
+        en: "Clustering results should be judged with several metrics and by interpretation, not by one score. Low Silhouette values (0.15–0.18) show that clusters overlap.",
+        id: "Hasil clustering harus dinilai dengan beberapa metrik dan interpretasi, bukan satu skor saja. Nilai Silhouette yang rendah (0,15–0,18) menunjukkan klaster saling tumpang tindih.",
+      },
+      {
+        en: "Distance-based algorithms depend on feature scaling, and algorithms needing a full distance matrix grow in memory quickly—sampling is a trade-off that must be reported.",
+        id: "Algoritma berbasis jarak bergantung pada penskalaan fitur, dan algoritma yang memerlukan matriks jarak penuh cepat memakan memori—sampling adalah kompromi yang harus dilaporkan.",
+      },
+      {
+        en: "Writing the paper taught me to explain technical choices clearly (why Min-Max, why k = 3).",
+        id: "Menulis makalah melatih saya menjelaskan pilihan teknis secara jelas (mengapa Min-Max, mengapa k = 3).",
+      },
+    ],
+    nextSteps: [
+      { en: "DBSCAN", id: "DBSCAN" },
+      { en: "Local Indonesian data", id: "Data lokal Indonesia" },
+      {
+        en: "Predictive model using cluster labels",
+        id: "Model prediktif menggunakan label klaster",
+      },
+    ],
     links: [
       {
         label: { en: "Dataset", id: "Dataset" },
