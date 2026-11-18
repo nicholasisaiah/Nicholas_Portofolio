@@ -130,7 +130,7 @@ export function ProjectGallery({
                   fill
                   loading="lazy"
                   sizes="(max-width: 640px) 100vw, 50vw"
-                  className="object-cover"
+                  className="object-contain p-2"
                 />
                 <span
                   aria-hidden
@@ -207,13 +207,13 @@ export function ProjectGallery({
                 </div>
               </div>
 
-              <div className="relative aspect-[16/10] w-full bg-bg">
+              <div className="relative h-[calc(90dvh-68px)] w-full bg-bg">
                 <Image
                   src={activeImage.src}
                   alt={activeImage.alt}
                   fill
                   sizes="90vw"
-                  className="object-contain"
+                  className="object-contain p-3 sm:p-6"
                 />
               </div>
             </motion.div>
