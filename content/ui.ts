@@ -87,7 +87,7 @@ export const ui = {
     documentationTitle: { en: "Field & studio documentation", id: "Dokumentasi lapangan & studio" },
   },
   certificates: {
-    verify: { en: "Verify", id: "Verifikasi" },
+    verify: { en: "Evidence", id: "Bukti" },
   },
   resume: {
     intro: {
