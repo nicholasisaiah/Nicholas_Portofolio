@@ -302,8 +302,8 @@ export const projects: Project[] = [
     ],
     links: [
       {
-        label: { en: "Dataset", id: "Dataset" },
-        href: "https://data.mendeley.com/datasets/mbwxy48223/1",
+        label: { en: "Read paper", id: "Baca makalah" },
+        href: "https://drive.google.com/file/d/1W_vbsswecrmCvdvFVoajSOKdnSkIHPE3/view?usp=sharing",
       },
       // TODO(nicholas): add GitHub repo link for the notebook.
     ],
