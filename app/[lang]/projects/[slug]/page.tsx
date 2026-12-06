@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
@@ -67,8 +68,6 @@ export default async function ProjectDetailPage({
 
   const currentIndex = projects.findIndex((p) => p.slug === project.slug);
   const nextProject = projects[(currentIndex + 1) % projects.length]!;
-  const roleLabel =
-    project.role === "group" ? ui.projects.roleGroup : ui.projects.roleIndividual;
 
   const galleryItems = project.gallery.map((img) => ({
     src: img.src,
@@ -89,7 +88,13 @@ export default async function ProjectDetailPage({
       {/* Hero */}
       <header className="mt-8 border-b border-line pb-12">
         <div className="flex flex-wrap items-center gap-3">
-          <Pill variant="accent">{t(roleLabel, lang)}</Pill>
+          <Pill variant="accent">{t(project.roleBadge, lang)}</Pill>
+          {project.liveUrl && (
+            <span className="label inline-flex items-center gap-1.5 rounded-pill border border-line bg-surface px-3 py-1.5 text-ink">
+              <span aria-hidden className="size-2 rounded-full bg-accent" />
+              {t(ui.projects.liveBadge, lang)}
+            </span>
+          )}
           <span className="label text-muted">{t(project.period, lang)}</span>
         </div>
 
@@ -132,6 +137,22 @@ export default async function ProjectDetailPage({
           </div>
         )}
       </header>
+
+      {/* Hero cover visual */}
+      {project.cover.src && (
+        <div className="mt-10 overflow-hidden rounded-card border border-line bg-surface p-2 sm:p-4">
+          <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[12px] bg-bg">
+            <Image
+              src={project.cover.src}
+              alt={t(project.cover.alt, lang)}
+              fill
+              priority
+              sizes="(max-width: 1200px) 100vw, 1120px"
+              className="object-contain p-2 sm:p-4"
+            />
+          </div>
+        </div>
+      )}
 
       {/* Body sections (PRD 2.5) */}
       <div className="grid gap-12 py-12 md:py-16 lg:grid-cols-12">

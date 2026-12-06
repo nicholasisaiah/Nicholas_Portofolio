@@ -14,6 +14,7 @@ type Props = {
   coverAlt: string;
   coverPendingLabel: string;
   roleLabel: string;
+  liveBadgeLabel?: string;
   period: string;
   title: string;
   summary: string;
@@ -34,6 +35,7 @@ export function ProjectCard({
   coverAlt,
   coverPendingLabel,
   roleLabel,
+  liveBadgeLabel,
   period,
   title,
   summary,
@@ -118,6 +120,12 @@ export function ProjectCard({
             >
               <span className="label text-muted">{coverPendingLabel}</span>
             </div>
+          )}
+          {liveBadgeLabel && (
+            <span className="label absolute top-3 right-3 z-10 inline-flex items-center gap-1.5 rounded-pill border border-line bg-surface/95 px-2.5 py-1 text-ink">
+              <span aria-hidden className="size-2 rounded-full bg-accent" />
+              {liveBadgeLabel}
+            </span>
           )}
         </div>
 

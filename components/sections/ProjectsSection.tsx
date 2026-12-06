@@ -12,28 +12,24 @@ export function ProjectsSection({ lang }: { lang: Locale }) {
   return (
     <Section id="projects" title={title}>
       <RevealGroup className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {featured.map((project) => {
-          const roleLabel =
-            project.role === "group" ? ui.projects.roleGroup : ui.projects.roleIndividual;
-
-          return (
-            <RevealItem key={project.slug} className="flex">
-              <ProjectCard
-                href={`/${lang}/projects/${project.slug}`}
-                coverSrc={project.cover.src}
-                coverAlt={t(project.cover.alt, lang)}
-                coverPendingLabel={t(ui.projects.coverPending, lang)}
-                roleLabel={t(roleLabel, lang)}
-                period={t(project.period, lang)}
-                title={t(project.title, lang)}
-                summary={t(project.summary, lang)}
-                tech={project.tech}
-                viewDetailLabel={t(ui.projects.viewDetail, lang)}
-                cursorViewLabel={t(ui.projects.cursorView, lang)}
-              />
-            </RevealItem>
-          );
-        })}
+        {featured.map((project) => (
+          <RevealItem key={project.slug} className="flex">
+            <ProjectCard
+              href={`/${lang}/projects/${project.slug}`}
+              coverSrc={project.cover.src}
+              coverAlt={t(project.cover.alt, lang)}
+              coverPendingLabel={t(ui.projects.coverPending, lang)}
+              roleLabel={t(project.roleBadge, lang)}
+              liveBadgeLabel={project.liveUrl ? t(ui.projects.liveBadge, lang) : undefined}
+              period={t(project.period, lang)}
+              title={t(project.title, lang)}
+              summary={t(project.summary, lang)}
+              tech={project.tech}
+              viewDetailLabel={t(ui.projects.viewDetail, lang)}
+              cursorViewLabel={t(ui.projects.cursorView, lang)}
+            />
+          </RevealItem>
+        ))}
       </RevealGroup>
     </Section>
   );

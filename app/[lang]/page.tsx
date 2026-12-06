@@ -3,9 +3,9 @@ import { profile } from "@/content/profile";
 import { isLocale, t } from "@/lib/i18n";
 import { getSiteUrl } from "@/lib/site";
 import { HeroSection } from "@/components/sections/HeroSection";
-import { AboutSection } from "@/components/sections/AboutSection";
 import { HighlightsSection } from "@/components/sections/HighlightsSection";
 import { ProjectsSection } from "@/components/sections/ProjectsSection";
+import { AboutSection } from "@/components/sections/AboutSection";
 import { SkillsSection } from "@/components/sections/SkillsSection";
 import { ExperienceSection } from "@/components/sections/ExperienceSection";
 import { CertificatesSection } from "@/components/sections/CertificatesSection";
@@ -32,7 +32,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       "@type": "CollegeOrUniversity",
       name: profile.education[0]?.school,
     },
-    sameAs: [profile.github],
+    sameAs: [profile.github, ...(profile.linkedin ? [profile.linkedin] : [])],
   };
 
   return (
@@ -42,9 +42,9 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <HeroSection lang={lang} />
-      <AboutSection lang={lang} />
       <HighlightsSection lang={lang} />
       <ProjectsSection lang={lang} />
+      <AboutSection lang={lang} />
       <SkillsSection lang={lang} />
       <ExperienceSection lang={lang} />
       <CertificatesSection lang={lang} />

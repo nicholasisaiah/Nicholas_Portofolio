@@ -9,6 +9,9 @@ import { MagneticButton } from "@/components/motion/MagneticButton";
 
 export function ContactSection({ lang }: { lang: Locale }) {
   const title = t(sections.find((s) => s.id === "contact")!.title, lang);
+  const mailtoHref = `mailto:${profile.email}?subject=${encodeURIComponent(
+    t(ui.contact.emailSubject, lang)
+  )}`;
 
   return (
     <Section id="contact" title={title}>
@@ -21,7 +24,7 @@ export function ContactSection({ lang }: { lang: Locale }) {
 
       <div className="mt-8 flex flex-wrap items-center gap-3">
         <MagneticButton>
-          <a href={`mailto:${profile.email}`} className={buttonClass("primary")}>
+          <a href={mailtoHref} className={buttonClass("primary")}>
             <Mail aria-hidden className="size-4" strokeWidth={1.75} />
             <span>{t(ui.contact.sendEmail, lang)}</span>
           </a>
@@ -42,6 +45,18 @@ export function ContactSection({ lang }: { lang: Locale }) {
           <span>{t(ui.contact.github, lang)}</span>
           <ArrowUpRight aria-hidden className="size-4" strokeWidth={1.75} />
         </a>
+
+        {profile.linkedin && (
+          <a
+            href={profile.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={buttonClass("secondary")}
+          >
+            <span>{t(ui.contact.linkedin, lang)}</span>
+            <ArrowUpRight aria-hidden className="size-4" strokeWidth={1.75} />
+          </a>
+        )}
       </div>
     </Section>
   );

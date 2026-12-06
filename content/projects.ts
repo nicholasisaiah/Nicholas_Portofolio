@@ -10,6 +10,8 @@ export const projects: Project[] = [
       id: "Toko dan jurnal full-stack dwibahasa (Indonesia dan Inggris) untuk merek alat tulis estetik.",
     },
     role: "group",
+    roleBadge: { en: "Sole Web Developer (Group)", id: "Web Developer Tunggal (Tim)" },
+    liveUrl: "https://viennastationery.my.id",
     roleDetail: {
       en: "Designed and built the entire website, using AI as a development aid. A teammate handled social media and the written paper.",
       id: "Merancang dan membangun seluruh website, dengan AI sebagai alat bantu pengembangan. Rekan tim menangani media sosial dan makalah tertulis.",
@@ -132,6 +134,7 @@ export const projects: Project[] = [
       id: "Portal admin web dan aplikasi Android yang mengubah log mentah mesin sidik jari (CSV) menjadi data absensi yang dipantau admin dan siswa secara real time.",
     },
     role: "group",
+    roleBadge: { en: "DB, Auth & Realtime (Team of 5)", id: "DB, Auth & Realtime (Tim 5 Orang)" },
     roleDetail: {
       en: "Development team member (group of 5): designed the database schema, authentication, and Row Level Security; optimized data retrieval and Realtime sync; tested integration with simulated data for 86 students; deployed to Vercel.",
       id: "Anggota tim pengembang (kelompok 5 orang): merancang skema database, autentikasi, dan Row Level Security; mengoptimalkan pengambilan data dan sinkronisasi Realtime; menguji integrasi dengan data simulasi 86 siswa; deploy ke Vercel.",
@@ -243,6 +246,7 @@ export const projects: Project[] = [
       id: "Studi perkuliahan yang mengelompokkan data kualitas udara, kebisingan, dan sensor tubuh untuk melihat hubungannya dengan kenyamanan.",
     },
     role: "individual",
+    roleBadge: { en: "Individual Study", id: "Studi Individu" },
     roleDetail: { en: "Individual project.", id: "Proyek individu." },
     context: {
       en: "Machine Learning course. Used a public dataset of air quality, noise, and body signals from 40 people in Nottingham, UK.",

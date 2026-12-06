@@ -10,15 +10,15 @@ export type SectionId =
   | "resume"
   | "contact";
 
-/** Home sections in PRD 2.5 order (hero is not listed: it has no anchor title). */
+/** Home sections in page scroll order (hero is not listed: it has no anchor title). */
 export const sections: { id: SectionId; title: Localized; inNav: boolean }[] = [
-  { id: "about", title: { en: "About", id: "Tentang" }, inNav: true },
   { id: "highlights", title: { en: "Highlights", id: "Sorotan" }, inNav: false },
   { id: "projects", title: { en: "Projects", id: "Proyek" }, inNav: true },
+  { id: "about", title: { en: "About", id: "Tentang" }, inNav: true },
   { id: "skills", title: { en: "Skills", id: "Keahlian" }, inNav: true },
   { id: "experience", title: { en: "Experience", id: "Pengalaman" }, inNav: true },
   { id: "certificates", title: { en: "Certificates", id: "Sertifikat" }, inNav: true },
-  { id: "resume", title: { en: "Resume", id: "CV" }, inNav: true },
+  { id: "resume", title: { en: "Resume", id: "CV & Portofolio" }, inNav: true },
   { id: "contact", title: { en: "Contact", id: "Kontak" }, inNav: true },
 ];
 
@@ -47,7 +47,8 @@ export const ui = {
   },
   hero: {
     viewProjects: { en: "View projects", id: "Lihat proyek" },
-    downloadCv: { en: "Download CV", id: "Unduh CV" },
+    previewCv: { en: "Preview CV (PDF)", id: "Lihat CV (PDF)" },
+    allDocuments: { en: "All CVs & Portfolio PDF", id: "Semua CV & PDF Portofolio" },
     scrollHint: { en: "Scroll to explore", id: "Gulir ke bawah" },
     portraitAlt: { en: "Portrait of Nicholas Isaiah", id: "Foto Nicholas Isaiah" },
   },
@@ -61,6 +62,7 @@ export const ui = {
   projects: {
     roleGroup: { en: "Group", id: "Kelompok" },
     roleIndividual: { en: "Individual", id: "Individu" },
+    liveBadge: { en: "Live", id: "Live" },
     viewDetail: { en: "View project", id: "Lihat proyek" },
     cursorView: { en: "View", id: "Lihat" },
     coverPending: { en: "Screenshot pending", id: "Tangkapan layar menyusul" },
@@ -91,9 +93,16 @@ export const ui = {
   },
   resume: {
     intro: {
-      en: "Choose the version tailored to the role.",
-      id: "Pilih versi CV sesuai posisi yang dilamar.",
+      en: "Preview directly in your browser or download the PDF version tailored to the role.",
+      id: "Lihat langsung di browser atau unduh versi PDF yang sesuai dengan posisi yang dilamar.",
     },
+    cvGroupTitle: { en: "Curriculum Vitae (CV)", id: "Curriculum Vitae (CV)" },
+    portfolioGroupTitle: {
+      en: "Full Case-Study Portfolio (PDF)",
+      id: "Portofolio Studi Kasus Lengkap (PDF)",
+    },
+    preview: { en: "Preview PDF", id: "Lihat PDF" },
+    download: { en: "Download", id: "Unduh" },
     pending: { en: "PDF pending", id: "PDF menyusul" },
   },
   contact: {
@@ -105,6 +114,11 @@ export const ui = {
     copyEmail: { en: "Copy email", id: "Salin email" },
     copied: { en: "Email copied", id: "Email disalin" },
     github: { en: "GitHub", id: "GitHub" },
+    linkedin: { en: "LinkedIn", id: "LinkedIn" },
+    emailSubject: {
+      en: "Internship Opportunity — Nicholas Isaiah",
+      id: "Peluang Magang — Nicholas Isaiah",
+    },
   },
   footer: {
     backToTop: { en: "Back to top", id: "Kembali ke atas" },

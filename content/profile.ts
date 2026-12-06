@@ -17,7 +17,10 @@ export const profile: Profile = {
     en: "Informatics Engineering student at Universitas Tarumanagara, based in Jakarta.",
     id: "Mahasiswa Teknik Informatika Universitas Tarumanagara, berdomisili di Jakarta.",
   },
-  status: { en: "Open to internships", id: "Terbuka untuk magang" },
+  status: {
+    en: "Open to internships · IT Support, Web/Mobile & Data",
+    id: "Terbuka untuk magang · IT Support, Web/Mobile & Data",
+  },
   about: [
     {
       en: "I study Informatics Engineering at Universitas Tarumanagara in Jakarta and am in my fifth semester.",
@@ -63,9 +66,69 @@ export const profile: Profile = {
     },
   ],
   resume: [
-    { label: { en: "CV (EN)", id: "CV (EN)" }, href: "/resume/NicholasIsaiah_CV_EN.pdf" },
-    { label: { en: "CV (ID)", id: "CV (ID)" }, href: "/resume/NicholasIsaiah_CV_ID.pdf" },
-    { label: { en: "CV (ML, EN)", id: "CV (ML, EN)" }, href: "/resume/NicholasIsaiah_CV_ML_EN.pdf" },
+    {
+      kind: "cv",
+      label: { en: "CV — IT Support & Web/Mobile (EN)", id: "CV — IT Support & Web/Mobile (EN)" },
+      subtitle: {
+        en: "General technical CV in English for IT Support, Web/Mobile, and Operations roles.",
+        id: "CV teknis utama berbahasa Inggris untuk posisi IT Support, Web/Mobile, dan Operations.",
+      },
+      href: "/resume/NicholasIsaiah_CV_EN.pdf",
+    },
+    {
+      kind: "cv",
+      label: { en: "CV — IT Support & Web/Mobile (ID)", id: "CV — IT Support & Web/Mobile (ID)" },
+      subtitle: {
+        en: "General technical CV in Indonesian for IT Support, Web/Mobile, and Operations roles.",
+        id: "CV teknis utama berbahasa Indonesia untuk posisi IT Support, Web/Mobile, dan Operations.",
+      },
+      href: "/resume/NicholasIsaiah_CV_ID.pdf",
+    },
+    {
+      kind: "cv",
+      label: { en: "CV — Data & Machine Learning (EN)", id: "CV — Data & Machine Learning (EN)" },
+      subtitle: {
+        en: "Tailored CV highlighting Python, data processing, and clustering coursework.",
+        id: "CV khusus yang menonjolkan Python, pengolahan data, dan studi clustering.",
+      },
+      href: "/resume/NicholasIsaiah_CV_ML_EN.pdf",
+    },
+    {
+      kind: "portfolio",
+      label: {
+        en: "Portfolio Deck — Web, Mobile & IT (EN)",
+        id: "PDF Portofolio — Web, Mobile & IT (EN)",
+      },
+      subtitle: {
+        en: "10-page visual case-study deck (projects, screenshots, campus & event experience).",
+        id: "Dokumen studi kasus 10 halaman (proyek, screenshot, pengalaman kampus & event).",
+      },
+      href: "/resume/NicholasIsaiah_Portfolio_EN.pdf",
+    },
+    {
+      kind: "portfolio",
+      label: {
+        en: "Portfolio Deck — Web, Mobile & IT (ID)",
+        id: "PDF Portofolio — Web, Mobile & IT (ID)",
+      },
+      subtitle: {
+        en: "10-page visual case-study deck in Indonesian, ready to share internally.",
+        id: "Dokumen studi kasus 10 halaman berbahasa Indonesia, siap dibagikan ke tim/manajer.",
+      },
+      href: "/resume/NicholasIsaiah_Portofolio_ID.pdf",
+    },
+    {
+      kind: "portfolio",
+      label: {
+        en: "Portfolio Deck — Data & ML (EN)",
+        id: "PDF Portofolio — Data & ML (EN)",
+      },
+      subtitle: {
+        en: "10-page deck leading with the clustering study, charts, and full-stack projects.",
+        id: "Dokumen 10 halaman yang menonjolkan studi clustering, grafik, dan proyek full-stack.",
+      },
+      href: "/resume/NicholasIsaiah_Portfolio_ML_EN.pdf",
+    },
   ],
 };
 

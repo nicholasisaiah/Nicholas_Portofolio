@@ -10,6 +10,13 @@ export interface EducationItem {
   note?: Localized;
 }
 
+export interface DocumentItem {
+  kind: "cv" | "portfolio";
+  label: Localized;
+  subtitle: Localized;
+  href: string;
+}
+
 export interface Profile {
   name: string;
   initials: string;
@@ -28,7 +35,7 @@ export interface Profile {
   languages: Localized;
   gpa: string;
   education: EducationItem[];
-  resume: { label: Localized; href: string }[];
+  resume: DocumentItem[];
 }
 
 export interface ProjectLink {
@@ -47,7 +54,9 @@ export interface Project {
   title: Localized;
   summary: Localized;
   role: Role;
+  roleBadge: Localized;
   roleDetail: Localized;
+  liveUrl?: string;
   context: Localized;
   period: Localized;
   tech: string[];
