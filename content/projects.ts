@@ -305,7 +305,6 @@ export const projects: Project[] = [
         label: { en: "Read paper", id: "Baca makalah" },
         href: "https://drive.google.com/file/d/1W_vbsswecrmCvdvFVoajSOKdnSkIHPE3/view?usp=sharing",
       },
-      // TODO(nicholas): add GitHub repo link for the notebook.
     ],
     cover: {
       src: "/images/projects/ml-clustering-paper/pca.jpeg",
